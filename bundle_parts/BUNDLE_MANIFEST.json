@@ -1,0 +1,48 @@
+{
+  "archive_name": "xiachen_data_bundle.zip",
+  "archive_bytes": 312804312,
+  "archive_sha256": "1d93de88c9f3ab724bf8ff1679b2a0529e1c3b3dcbe94c4bedcb06f1178bdc90",
+  "chunk_bytes": 41943040,
+  "parts": [
+    {
+      "name": "xiachen_data_bundle.zip.part001",
+      "bytes": 41943040,
+      "sha256": "ca02a5dfb7d51881aa2b7c63b64663f63c1ed3ef0703f553044ba46fb3ac651f"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part002",
+      "bytes": 41943040,
+      "sha256": "4dd1793e7ad299b0e44944df29afbaf94b11d49e3d93ddcf74dd661c4ec4f3e8"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part003",
+      "bytes": 41943040,
+      "sha256": "c78b86121e47ca9844ebbe5846382ed0afd7df4b625e5abe62ce446e6ed607a4"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part004",
+      "bytes": 41943040,
+      "sha256": "ccfa4f031d624a1bec6b28f9dc1b79a4f760f32fbf89d224bbfa5821bba4c4c7"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part005",
+      "bytes": 41943040,
+      "sha256": "baee2ada0dab1d2ad8d3b1b2761611c46ade71cfc5ed17d8b5607e4e0b15ea5b"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part006",
+      "bytes": 41943040,
+      "sha256": "2e5f722509403a761b24739657b595fb5dbc49313909603d3c4531e019aedf37"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part007",
+      "bytes": 41943040,
+      "sha256": "50d8dc1d6a3ca16d7d8ab6c9296e195d4204e714a817054e48e71ecfbc89de31"
+    },
+    {
+      "name": "xiachen_data_bundle.zip.part008",
+      "bytes": 19203032,
+      "sha256": "9759e1c253b1190b3e4c71c587a5dc01c6012d7d3747803df86f3ff513ce9cc7"
+    }
+  ]
+}
