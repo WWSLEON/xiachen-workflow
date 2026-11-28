@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-25",
+  "platform_tested": "macOS / Python 3.12",
+  "skill_validator": "passed",
+  "standalone_offline_dependency_install": "passed",
+  "offline_integration_checks": [
+    "空库初始化和校验",
+    "制作署名清理并保留真实正文",
+    "预览不写入、备份写入及重复去重",
+    "同名异文保留独立版本，旧库原字节不变",
+    "同ID正文冲突停止且不损坏原库",
+    "拒绝初始化不明非空目录"
+  ],
+  "live_checks": [
+    {
+      "artist": "王睿卓",
+      "artist_id": 90915,
+      "identity": "passed"
+    },
+    {
+      "song": "村口吴老二 - 慌啥子嘛",
+      "public_lyric_match": "passed",
+      "clean_lyric_lines": 36
+    }
+  ],
+  "production_library_writes": 0,
+  "excluded": [
+    "existing master library",
+    "audio",
+    "accounts and credentials",
+    "virtual environments"
+  ],
+  "note": "本次只做身份查询和一首歌词实测，不重复全量采集。"
+}

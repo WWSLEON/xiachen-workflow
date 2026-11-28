@@ -1,0 +1,13 @@
+{
+  "first_draft_target_seconds": 120,
+  "allow_verbatim_corpus_lines": true,
+  "allow_quick_paraphrase": true,
+  "semantic_coherence_required": true,
+  "consistent_rhyme_required": true,
+  "per_line_similarity_gate": false,
+  "whole_song_max_similarity": 0.5,
+  "metric_scope": "against each individual source song; repeated lines removed on both sides",
+  "metric_is_platform_detection": false,
+  "title_policy": "verified existing song title, optional meaning-preserving shortening, parenthesized version descriptor",
+  "retain_original_title_source": true
+}

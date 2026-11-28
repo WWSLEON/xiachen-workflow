@@ -1,0 +1,121 @@
+{
+  "xiachen-20261123-demo-01": {
+    "library_sha256": "2d86e9bb7bc3c1710bf6372f0f0a873ae5f210719af1582d411ed965df6a2f6c",
+    "songs_compared": 2241,
+    "method": "whole-song-SequenceMatcher-v1-deduplicated-lines-autojunk-false",
+    "whole_song_highest_similarity": {
+      "ratio": 0.28735632183908044,
+      "song": "任夏 - 谁不是一边崩溃一边自愈",
+      "source": "任夏"
+    },
+    "whole_song_below_half": true,
+    "rhyme_group": "梭波",
+    "rhyme_ok": true,
+    "rhyme_issues": [],
+    "rhymes": [
+      {
+        "text": "曾经滴酒不沾的人也喝了",
+        "ending": "了",
+        "final": "e",
+        "ok": true
+      },
+      {
+        "text": "满身的酒气都是为了生活",
+        "ending": "活",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "看着情绪稳定的那一个",
+        "ending": "个",
+        "final": "e",
+        "ok": true
+      },
+      {
+        "text": "也在没人的角落偷偷哭过",
+        "ending": "过",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "再大的事也只能自己扛着",
+        "ending": "着",
+        "final": "e",
+        "ok": true
+      },
+      {
+        "text": "满腹的委屈已经无力再说",
+        "ending": "说",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "日子剩下柴米油盐和错过",
+        "ending": "过",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "再找不回从前简单的快乐",
+        "ending": "乐",
+        "final": "e",
+        "ok": true
+      },
+      {
+        "text": "我快撑不住了谁真的在乎我",
+        "ending": "我",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "问一句这些年是怎么熬过",
+        "ending": "过",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "多少次笑着把委屈带过",
+        "ending": "过",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "转过身眼泪却止不住地落",
+        "ending": "落",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "我也想找个地方躲一躲",
+        "ending": "躲",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "不用再装作什么都扛得过",
+        "ending": "过",
+        "final": "uo",
+        "ok": true
+      },
+      {
+        "text": "可天一亮还得四处奔波",
+        "ending": "波",
+        "final": "o",
+        "ok": true
+      },
+      {
+        "text": "连崩溃都怕耽误了生活",
+        "ending": "活",
+        "final": "uo",
+        "ok": true
+      }
+    ],
+    "exact_reuse_lines": 0,
+    "lyric_lines": 16,
+    "source_meaning_review": "manual; not inferred from this score",
+    "platform_duplicate_result": "not measured; this is an internal character similarity metric",
+    "score_cache_hit": false,
+    "elapsed_seconds": 0.7246,
+    "text_checks_ok": true
+  }
+}

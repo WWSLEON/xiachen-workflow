@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "rapidfuzz/RapidFuzz",
+    "url": "https://github.com/rapidfuzz/RapidFuzz",
+    "description": "Rapid fuzzy string matching in Python using various string metrics",
+    "license": "MIT",
+    "archived": false,
+    "head": "e5ba5955a0979bd316e31972f657dec976774492"
+  },
+  {
+    "repo": "fxsjy/jieba",
+    "url": "https://github.com/fxsjy/jieba",
+    "description": "结巴中文分词",
+    "license": "MIT",
+    "archived": false,
+    "head": "67fa2e36e72f69d9134b8a1037b83fbb070b9775"
+  },
+  {
+    "repo": "asg017/sqlite-vec",
+    "url": "https://github.com/asg017/sqlite-vec",
+    "description": "A vector search SQLite extension that runs anywhere!",
+    "license": "Apache-2.0",
+    "archived": false,
+    "head": "04d28bd21773981e2d266bbf6aa4efbd011eb4f6"
+  }
+]

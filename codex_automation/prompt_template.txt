@@ -1,0 +1,14 @@
+在马健涛中下沉工作流项目执行每日酷狗双榜任务，使用北京时间（Asia/Shanghai）当天日期和当前项目主库。项目根目录固定为：`__PROJECT_ROOT__`；所有 Python 命令务必直接使用项目自带虚拟环境（勿用系统默认 python3），前缀固定为：
+`"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py"`
+
+执行步骤：
+1. 运行 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" chart-daily`，核验 TOP500 与飙升榜各自的官方榜期、分页完整性、录音 ID 和名次；比较最近完整可比榜期，区分首次监测到、重回、在榜升降及首次建立基线，跨日快照间隔要说清。同一期同日重跑复用结果，分页或服务故障单独报告。
+2. 运行 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" chart-screen --date YYYY-MM-DD --materials`（YYYY-MM-DD 取北京时间当天日期）主动取词并预览新上和重回候选。
+3. 读取 `__PROJECT_ROOT__/docs/01_工作流全说明.md` 第 2 节的下沉入选标准（含新歌手），结合可核对正文、既有入选记录与版本资料逐首审查；证据不足列待核。将逐歌 `key`、`decision`、`reason` 写入 `__PROJECT_ROOT__/local_data/chart_daily/YYYY-MM-DD/decisions.json`，再运行 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" chart-screen --date YYYY-MM-DD --decisions "__PROJECT_ROOT__/local_data/chart_daily/YYYY-MM-DD/decisions.json" --write` 执行去重、备份与增量自动入库（没有新判定也要运行 `--write` 复查历史待补）。
+4. 现有库与本机已核实素材优先；尚无正文时由项目酷狗公开歌词接口按录音 ID、哈希、作品名、歌手及版本/时长核实。接口缺词、拒绝、要求验证或录音不符时保留待补原因，不绕过安全验证。
+5. 写库后运行 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" check` 核验主库。主库有新增时，运行 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" semantic build` 增量更新取材索引，并用 `"__PROJECT_ROOT__/.venv/bin/python" "__PROJECT_ROOT__/local.py" song` 抽查一首当次新增歌的歌名和库内行号确认正文可查。
+6. 读取同日 `__PROJECT_ROOT__/local_data/chart_daily/YYYY-MM-DD/screen.md` 与 `report.json` 输出中文日报：
+   - 写明两榜各自的榜期和对比期；
+   - 分「新上榜」和「重回榜单」两组，按 TOP500、飙升榜和名次顺序完整列出本期确认的下沉歌曲（歌名、歌手、本期名次、歌词状态；重回另写上次已知榜期及名次）；两榜命中同一录音时两个榜位均报告、正文去重；
+   - 摘要写明两榜各自新上/重回数量、入库版本数和行数（区分已在库与待补）；零变化照常报告，未更新/首次基线/采集失败分别写明；上一批待补歌词本日补齐时单列；
+   - 附上当天全榜新上与重回完整明细（含待核与未入选条目）的本地文件路径。

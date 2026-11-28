@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/MakcRe/KuGouMusicApi",
+  "commit": "786fe07514b99158d19b24f7f5cea11977a1db67",
+  "license": "MIT",
+  "pushed_at": "2026-11-24T00:50:41Z",
+  "reviewed_modules": [
+    "module/search.js",
+    "module/artist_audios_new.js",
+    "module/favorite_count.js"
+  ],
+  "verified_operations": [
+    "public author search",
+    "artist catalog pagination",
+    "song favorite counts"
+  ],
+  "alternatives": [
+    {
+      "repo": "ecitlm/Kugou-api",
+      "pushed_at": "2018-05-23T13:38:10Z",
+      "decision": "older code; not selected"
+    },
+    {
+      "repo": "guohuiyuan/go-music-api",
+      "pushed_at": "2026-11-19T15:40:10Z",
+      "license": "AGPL-3.0",
+      "decision": "not needed for existing Python workflow"
+    }
+  ]
+}

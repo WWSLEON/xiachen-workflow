@@ -1,0 +1,16 @@
+.venv/
+skills/**/.venv/
+local_data/lyric-tools/semantic/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.lock
+data/
+local_data/
+backups/
+downloads/
+work/
+codex_install_receipt.json
+codex_automation/可复制粘贴_每日9点定时任务提示词.txt
+codex_automation/automation.toml.generated

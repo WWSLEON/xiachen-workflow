@@ -1,0 +1,74 @@
+{
+  "SKILL.md": {
+    "bytes": 4439,
+    "sha256": "9fbd132ba44f5a32af3f445773ac5acf30d7ad0f041c6f80303210525bae8d58"
+  },
+  "references/KuGouMusicApi-LICENSE": {
+    "bytes": 1064,
+    "sha256": "b97072560e871d9dc9b3b35106b4cf077a645484c7ec260dc6340fe9b37c64cd"
+  },
+  "references/当前项目部署.md": {
+    "bytes": 2879,
+    "sha256": "6a47d76c686edc3062c013ef1e019e9aa41897670ab911c9d7f9dde618968748"
+  },
+  "references/接入方式.txt": {
+    "bytes": 2623,
+    "sha256": "3839c22166bd1492ff79ca6be381c00b0e47c4e8c12f4b5082011bfd46dcbdc3"
+  },
+  "requirements.txt": {
+    "bytes": 32,
+    "sha256": "5cb3b428dce7e8997fd2dc115fd8fb9d575fd3ea5b3ce62f7e57eb360e8c7440"
+  },
+  "scripts/collect_large_artist.py": {
+    "bytes": 6749,
+    "sha256": "8dbab96d53a64e1f23266fecec1c9cee1271482d4c0886e6f417b36273a75cc5"
+  },
+  "scripts/engine/check_library.py": {
+    "bytes": 2342,
+    "sha256": "df025b89f130094ab0338d70ca7591ce502f5018a2207f847198157747f8e8eb"
+  },
+  "scripts/engine/kugou_client.py": {
+    "bytes": 4319,
+    "sha256": "2f9ffe4002e8bf951a32a9da4deced04ed4a41bc8c5d5877125101ceeb949408"
+  },
+  "scripts/engine/kugou_collect.py": {
+    "bytes": 15815,
+    "sha256": "87016156e3fbe15fd3367a7311540a9db1f25b617b2b4653098746d4e57a276f"
+  },
+  "scripts/engine/kugou_merge.py": {
+    "bytes": 12032,
+    "sha256": "e784824a8a4f87c4ec00e1a6aa0cabf0d4993e16e913cdc043cce8010b5775cd"
+  },
+  "scripts/engine/lyric_analysis.py": {
+    "bytes": 5175,
+    "sha256": "808eb91cee4f852ad75a76d16f2338da9aad85f15e8f03fb5c7615de76352ba8"
+  },
+  "scripts/kugou.py": {
+    "bytes": 11431,
+    "sha256": "b00efdaae50e64c54a377293fabb668984981d2731bc01954ccb4faedb3346f2"
+  },
+  "scripts/selftest.py": {
+    "bytes": 4442,
+    "sha256": "df2eb74c3ef744c4f59f910ce82a6e8308c42abffc9fdf29804abc199da60340"
+  },
+  "scripts/setup.py": {
+    "bytes": 734,
+    "sha256": "70718fbe425d8866399e5cecc6027a577c134679a7d99d1d044ac29dd4a0dc81"
+  },
+  "wheels/pypinyin-0.55.0-py2.py3-none-any.whl": {
+    "bytes": 840203,
+    "sha256": "d53b1e8ad2cdb815fb2cb604ed3123372f5a28c6f447571244aca36fc62a286f"
+  },
+  "wheels/tzdata-2026.6-py2.py3-none-any.whl": {
+    "bytes": 348210,
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+  },
+  "使用说明.txt": {
+    "bytes": 2275,
+    "sha256": "d7dcfe2bb83df9004184d11d0663c25f8d0564764139f46c94a7f3b223b0cff9"
+  },
+  "验证结果.json": {
+    "bytes": 968,
+    "sha256": "3585965691d1a962e0339d43fe122a5dc155cdb800f3deffd22d7d4f28843f42"
+  }
+}

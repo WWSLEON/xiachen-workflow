@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中下沉歌曲工坊</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f3ef;
+      color: #222923;
+      font-family:
+        "Instrument Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+      font-size: 15px;
+    }
+    header {
+      padding: 22px 5vw;
+      border-bottom: 1px solid #dcded7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: #fbfbf8;
+    }
+    header strong {
+      font-size: 20px;
+      letter-spacing: 0.03em;
+    }
+    header span {
+      color: #657064;
+      font-size: 13px;
+    }
+    main {
+      max-width: 1300px;
+      margin: auto;
+      padding: 36px 5vw;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 500;
+      margin: 0 0 24px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: #fbfbf8;
+      border: 1px solid #d9ddd3;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .compose {
+      position: sticky;
+      top: 24px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 18px 0 8px;
+      color: #566052;
+    }
+    textarea,
+    input,
+    select {
+      width: 100%;
+      border: 1px solid #c9d0c3;
+      border-radius: 7px;
+      padding: 11px 12px;
+      background: white;
+      color: #283125;
+      font: inherit;
+      outline-offset: 3px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.7;
+    }
+    .row {
+      display: flex;
+      gap: 14px;
+    }
+    .row > div {
+      flex: 1;
+      min-width: 0;
+    }
+    button {
+      border: 1px solid #b5c4af;
+      border-radius: 7px;
+      padding: 10px 15px;
+      background: transparent;
+      color: #284b30;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #254e38;
+      color: white;
+      border-color: #254e38;
+      width: 100%;
+      margin-top: 22px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .batches {
+      display: grid;
+      gap: 20px;
+    }
+    .batchhead {
+      display: flex;
+      gap: 18px;
+      align-items: start;
+      justify-content: space-between;
+    }
+    .status {
+      font-size: 13px;
+      color: #64705f;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .error {
+      color: #a33a31;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .actions input {
+      width: 64px;
+    }
+    details {
+      border-top: 1px solid #e0e4d9;
+      margin-top: 18px;
+      padding-top: 15px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 500;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: inherit;
+      line-height: 1.8;
+      color: #3e483a;
+      margin: 14px 0 0;
+    }
+    .style {
+      font-size: 13px;
+      color: #596454;
+    }
+    .job {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #d9dfd3;
+    }
+    .job:first-of-type {
+      border-top: 0;
+    }
+    .check {
+      font-size: 12px;
+      color: #697565;
+      margin-top: 12px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    a {
+      color: #23523a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .empty {
+      color: #667262;
+      line-height: 1.8;
+    }
+    .notice {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #67705e;
+      margin: 14px 0 0;
+    }
+    #connection {
+      margin: 22px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #error {
+      margin: 12px 0;
+      color: #a33a31;
+      line-height: 1.7;
+    }
+    #countText {
+      color: #6c7665;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .titleline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .compose {
+        position: static;
+      }
+      main {
+        padding: 25px 5vw;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      .panel {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+  <header>
+    <strong>中下沉歌曲工坊</strong><span id="library">正在读取词库</span>
+  </header>
+  <main>
+    <div class="titleline">
+      <h1>从一个主题，到一首歌</h1>
+      <span id="countText"></span>
+    </div>
+    <div class="layout">
+      <section class="panel compose">
+        <h2>创作任务</h2>
+        <form id="form">
+          <label for="theme">主题</label
+          ><textarea
+            id="theme"
+            required
+            placeholder="例如，快撑不住了，还得笑着面对生活"
+          ></textarea>
+          <label for="writingMode">写词模式</label>
+          <select id="writingMode">
+            <option>曲库组合改编</option>
+            <option>严格保意仿写</option>
+            <option>取材后新写</option>
+          </select>
+          <div class="row">
+            <div>
+              <label for="count">首数</label
+              ><input id="count" type="number" min="1" max="10" value="1" />
+            </div>
+            <div>
+              <label for="rhyme">韵部</label
+              ><select id="rhyme">
+                <option>梭波</option>
+                <option>江阳</option>
+                <option>中东</option>
+                <option>言前</option>
+                <option>灰堆</option>
+                <option>遥条</option>
+                <option>由求</option>
+                <option>人辰</option>
+                <option>发花</option>
+                <option>乜斜</option>
+                <option>怀来</option>
+                <option>姑苏</option>
+                <option>一七</option>
+              </select>
+            </div>
+          </div>
+          <label for="search">检索关键词（选填）</label
+          ><input id="search" placeholder="生活 委屈 硬撑" />
+          <label for="notes">创作要求（选填）</label
+          ><textarea
+            id="notes"
+            placeholder="人声、情绪、曲风或副歌落点"
+          ></textarea>
+          <details>
+            <summary>提供原稿或锁定歌词</summary>
+            <label for="sourceText">原稿（每行一句）</label>
+            <textarea id="sourceText"></textarea>
+            <label for="fixedLines">锁句（每行填段名、行号和原句）</label>
+            <textarea id="fixedLines" aria-describedby="lockHelp"
+              placeholder="副歌二3｜要用几辈子忘掉&#10;副歌二4｜你给过的好"></textarea>
+            <p class="notice" id="lockHelp">段名可填写主歌一、主歌二、副歌一或副歌二。行号从 1 开始，竖线后的文字将逐字保留。</p>
+          </details>
+          <button class="primary" id="create">生成歌词与英文提示词</button>
+          <p class="notice">
+            调用本机已登录的 Codex CLI。可在成稿下查看取材和审词记录。
+          </p>
+        </form>
+        <p id="error" role="alert"></p>
+        <button id="connect" style="margin-top: 18px">
+          检查私人 Suno 连接
+        </button>
+        <p id="connection">尚未检查本机连接</p>
+      </section>
+      <section class="batches" id="batches" aria-live="polite"></section>
+    </div>
+  </main>
+  <script>
+    const token = "__TOKEN__";
+    let currentSignature = "";
+    const escapeHtml = (value) =>
+      String(value ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
+    async function post(path, data) {
+      const response = await fetch(path, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Workflow-Token": token,
+        },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "请求未完成");
+      return result;
+    }
+    function parseFixedLines(value) {
+      const sections = {"主歌一": "Verse 1", "主歌二": "Verse 2",
+                        "副歌一": "Chorus 1", "副歌二": "Chorus 2"};
+      const lines = [];
+      for (const [index, row] of value.split("\n").entries()) {
+        if (!row.trim()) continue;
+        const match = row.match(/^\s*(主歌一|主歌二|副歌一|副歌二)\s*([1-9]\d*)\s*[|｜](.*)$/u);
+        if (!match || !match[3].trim()) {
+          throw new Error("锁句第 " + (index + 1) + " 行需按“副歌二3｜原句”填写");
+        }
+        lines.push({section: sections[match[1]], line_no: Number(match[2]), text: match[3]});
+      }
+      return lines;
+    }
+    function safeUrl(url) {
+      try {
+        const value = new URL(url);
+        return value.protocol === "https:" ? escapeHtml(value.href) : "";
+      } catch {
+        return "";
+      }
+    }
+    function jobHtml(job) {
+      const receipt = job.receipt || {},
+        check = job.check || {},
+        draft = job.draft || {};
+      const status =
+        {
+          complete: "音频已生成，待试听",
+          submitted: "Suno处理中",
+          unknown: "提交结果待核对",
+        }[receipt.status] || "歌词已准备";
+      const links = (receipt.song_urls || [])
+        .map((url) => safeUrl(url))
+        .filter(Boolean);
+      const audios = (receipt.audio_urls || [])
+        .map((url) => safeUrl(url))
+        .filter(Boolean);
+      const sources = (draft.source_notes || [])
+        .map(
+          (ref) =>
+            ref.song +
+            " · " +
+            ref.original +
+            "\n" +
+            ref.meaning +
+            " → " +
+            ref.lyric,
+        )
+        .join("\n\n");
+      const online = links
+        .map(
+          (url, index) =>
+            `<p><a href="${url}" target="_blank" rel="noopener">试听候选 ${index + 1}</a></p>`,
+        )
+        .join("");
+      const audioPlayers = audios
+        .map(
+          (url) =>
+            `<audio controls preload="none" src="${url}"></audio>
+         <p><a href="${url}" target="_blank" rel="noopener">打开音频</a></p>`,
+        )
+        .join("");
+      const localPlayers = (job.assets || [])
+        .map((asset) => {
+          const path =
+            "/assets/" +
+            job.asset_folder +
+            "/" +
+            encodeURIComponent(asset.file);
+          return `<audio controls preload="none" src="${path}"></audio>
+          <p><a href="${path}" download>下载已归档 ${escapeHtml(asset.format.toUpperCase())}</a></p>`;
+        })
+        .join("");
+      const similarity = check.whole_song_highest_similarity
+        ? " · 内部最高单曲字符相似度 " +
+          (100 * check.whole_song_highest_similarity.ratio).toFixed(1) +
+          "%"
+        : "";
+      const lockedIssues = check.locked_rhyme_issues || [];
+      const rhymeStatus = lockedIssues.length
+        ? "锁句按原文保留，韵脚差异 " + lockedIssues.length + " 处"
+        : check.rhyme_ok ? "韵脚通过" : "韵脚待检查";
+      const lockedNotes = lockedIssues.map((line) =>
+        escapeHtml(line.section + " 第 " + line.line_no + " 行 · " + line.text)
+      ).join("\n");
+      return `<div class="job">
+        <h3>${escapeHtml(job.title)}</h3>
+        <div class="status">${status}${check.writing_mode ? " · " + escapeHtml(check.writing_mode) : ""}</div>
+        ${online}${localPlayers || audioPlayers}
+        <details><summary>歌词</summary><pre>${escapeHtml(job.lyrics)}</pre></details>
+        <details><summary>英文风格提示词</summary>
+          <pre class="style">${escapeHtml(job.style_en)}</pre>
+          <pre class="style">${escapeHtml(draft.style_reason_zh)}</pre>
+        </details>
+        <details><summary>来源与检查</summary>
+          <pre class="style">${escapeHtml(draft.review)}</pre>
+          <pre class="style">${escapeHtml(sources)}</pre>
+          ${lockedNotes ? '<pre class="style">' + lockedNotes + '</pre>' : ""}
+        </details>
+        <p class="check">${rhymeStatus}${similarity}</p>
+      </div>`;
+    }
+    function batchHtml(batch) {
+      const disabled = batch.active ? "disabled" : "";
+      const status =
+        batch.state.message ||
+        (batch.jobs.length ? "可以检查歌词并试作" : "等待创作");
+      const actions = batch.jobs.length
+        ? `<input aria-label="本次提交首数" id="limit-${escapeHtml(batch.id)}"
+             type="number" min="1" max="${batch.jobs.length}" value="1">
+           <button data-action="render" data-id="${escapeHtml(batch.id)}" ${disabled}>提交 Suno 生成</button>
+           <button data-action="collect" data-id="${escapeHtml(batch.id)}" ${disabled}>查询已有作品</button>
+           <button data-action="archive" data-id="${escapeHtml(batch.id)}" ${disabled}>归档音频</button>`
+        : `<button data-action="compose" data-id="${escapeHtml(batch.id)}" ${disabled}>继续创作</button>`;
+      return `<article class="panel">
+        <div class="batchhead">
+          <h2>${escapeHtml(batch.tasks[0]?.theme)}</h2>
+          <span class="status">${batch.jobs.length}/${batch.tasks.length} 首已成稿</span>
+        </div>
+        <p class="status ${batch.state.error ? "error" : ""}">${escapeHtml(status)}</p>
+        <div class="actions">${actions}</div>
+        ${batch.jobs.map(jobHtml).join("")}
+      </article>`;
+    }
+    async function refresh() {
+      try {
+        const response = await fetch("/api/batches");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        document.getElementById("library").textContent =
+          `主库 ${data.library.songs} 首版本 · ${data.library.lines.toLocaleString()} 行`;
+        document.getElementById("countText").textContent =
+          `${data.batches.length} 个批次`;
+        const signature = JSON.stringify(data.batches);
+        if (signature === currentSignature) return;
+        currentSignature = signature;
+        document.getElementById("batches").innerHTML = data.batches.length
+          ? data.batches.map(batchHtml).join("")
+          : '<div class="panel empty">填写主题后，创作结果会显示在这里。</div>';
+      } catch (error) {
+        document.getElementById("error").textContent = error.message;
+      }
+    }
+    document
+      .getElementById("form")
+      .addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = document.getElementById("create");
+        button.disabled = true;
+        document.getElementById("error").textContent = "";
+        try {
+          const sourceText = document.getElementById("sourceText").value.split("\n").filter((s) => s.trim());
+          const fixedLines = parseFixedLines(document.getElementById("fixedLines").value);
+          await post("/api/batches", {
+            theme: document.getElementById("theme").value,
+            count: Number(document.getElementById("count").value),
+            rhyme: document.getElementById("rhyme").value,
+            writing_mode: document.getElementById("writingMode").value,
+            ...(sourceText.length ? {source_text: sourceText} : {}),
+            ...(fixedLines.length ? {fixed_lines: fixedLines} : {}),
+            search: document.getElementById("search").value,
+            notes: document.getElementById("notes").value,
+          });
+          await refresh();
+        } catch (error) {
+          document.getElementById("error").textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+    document
+      .getElementById("batches")
+      .addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        button.disabled = true;
+        document.getElementById("error").textContent = "";
+        try {
+          await post("/api/action", {
+            id: button.dataset.id,
+            action: button.dataset.action,
+            limit: Number(
+              document.getElementById("limit-" + button.dataset.id)?.value || 1,
+            ),
+          });
+          currentSignature = "";
+          await refresh();
+        } catch (error) {
+          document.getElementById("error").textContent = error.message;
+          button.disabled = false;
+        }
+      });
+    document
+      .getElementById("connect")
+      .addEventListener("click", async (event) => {
+        event.target.disabled = true;
+        const output = document.getElementById("connection");
+        output.textContent = "正在检查本机私人入口";
+        try {
+          const data = await post("/api/connection", {});
+          output.textContent = [data.status, data.credit_summary, data.message]
+            .filter(Boolean)
+            .join(" · ");
+        } catch (error) {
+          output.textContent = error.message;
+        } finally {
+          event.target.disabled = false;
+        }
+      });
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</html>

@@ -1,0 +1,4 @@
+# Minimal runtime verified on Python 3.12 / Linux.
+jieba==0.42.1
+OpenCC==1.4.2
+pypinyin==0.55.0

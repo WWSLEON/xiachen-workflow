@@ -1,0 +1,99 @@
+[
+  {
+    "id": "xiachen-20261123-demo-01",
+    "title": "谁不是一边崩溃一边自愈（沧桑版）",
+    "Verse 1": [
+      "曾经滴酒不沾的人也喝了",
+      "满身的酒气都是为了生活",
+      "看着情绪稳定的那一个",
+      "也在没人的角落偷偷哭过"
+    ],
+    "Verse 2": [
+      "再大的事也只能自己扛着",
+      "满腹的委屈已经无力再说",
+      "日子剩下柴米油盐和错过",
+      "再找不回从前简单的快乐"
+    ],
+    "Chorus 1": [
+      "我快撑不住了谁真的在乎我",
+      "问一句这些年是怎么熬过",
+      "多少次笑着把委屈带过",
+      "转过身眼泪却止不住地落"
+    ],
+    "Chorus 2": [
+      "我也想找个地方躲一躲",
+      "不用再装作什么都扛得过",
+      "可天一亮还得四处奔波",
+      "连崩溃都怕耽误了生活"
+    ],
+    "style_en": "Mandarin Chinese grassroots sentimental pop ballad, 78 BPM, steady 4/4. A tired, warm low male voice with a lightly weathered texture, clear Mandarin diction and a restrained conversational delivery. Intimate verses over sparse piano and gently strummed acoustic guitar. Bring in rounded bass, a simple programmed backbeat and warm keyboard strings for a broad, instantly singable KTV chorus. Short melodic phrases, a memorable repeated opening hook, modest vibrato on sustained phrase endings, vocal-forward mix. Let the pain remain unresolved at the end. Avoid rap, EDM drops, flashy vocal runs, heroic anthem delivery and theatrical shouting.",
+    "style_reason_zh": "副歌从快撑不住到天亮继续奔波，使用78 BPM抒情流行、低男声与克制主歌，副歌扩大旋律但保留疲惫感，结尾保留未被解决的情绪。",
+    "source_notes": [
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 1,
+        "original": "我见过滴酒不沾的人",
+        "meaning": "原先不喝酒的人为生活开始喝酒",
+        "lyric": "曾经滴酒不沾的人也喝了"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 2,
+        "original": "为了几两碎银满身酒味",
+        "meaning": "为挣钱而满身酒味",
+        "lyric": "满身的酒气都是为了生活"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 3,
+        "original": "我见过情绪稳定的人",
+        "meaning": "外表情绪稳定的人",
+        "lyric": "看着情绪稳定的那一个"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 4,
+        "original": "也在某个角落偷偷流泪",
+        "meaning": "也会在角落偷偷哭泣",
+        "lyric": "也在没人的角落偷偷哭过"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 10,
+        "original": "就算天大的事自己扛着",
+        "meaning": "很大的事也独自承担",
+        "lyric": "再大的事也只能自己扛着"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 14,
+        "original": "心里太多委屈无力再说",
+        "meaning": "满腹委屈而不想再说",
+        "lyric": "满腹的委屈已经无力再说"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 11,
+        "original": "一半柴米油盐 一半爱过错过",
+        "meaning": "生活有柴米油盐和情感错过",
+        "lyric": "日子剩下柴米油盐和错过"
+      },
+      {
+        "source": "任夏",
+        "song": "任夏 - 谁不是一边崩溃一边自愈",
+        "line_no": 12,
+        "original": "再找不回那份简单的快乐",
+        "meaning": "失去原来简单的快乐",
+        "lyric": "再找不回从前简单的快乐"
+      }
+    ],
+    "review": "副歌八句逐字保留。主歌第一段观察为生活改变和暗自流泪的人，第二段转入独自承担、委屈无处说的共同处境，接副歌中的第一人称。四段维持梭波韵。未新增亲人离世、失恋等事实，未添加劝人振作的结尾。数值检查由stage另行执行。"
+  }
+]

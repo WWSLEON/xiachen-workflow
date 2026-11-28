@@ -1,0 +1,48 @@
+酷狗歌手歌词建库：数据接入方式
+
+本包从已在用户 Mac 上完成村口吴老二、酷酷里、王睿卓建库的工具提取；采集和合并引擎复用原项目代码。新增便携入口负责身份检索、搜索补漏、空库初始化和流程串联。不会带走账号、Cookie、Suno 配置、已有整库或 Python 虚拟环境。
+
+接入为 Python 直接读取酷狗公开客户端接口，不需要本包内保存私人 API Key。没有另设代理服务，不是官方商业开发者接口授权。
+
+1. 歌曲搜索与歌手身份线索
+https://songsearch.kugou.com/song_search_v2
+参数 keyword/page/pagesize/platform=WebFilter/format=json。
+从 Singers 中核对歌手姓名与 id，不以相似名称猜测。
+
+2. 独立歌手身份验证
+https://mobileservice.kugou.com/api/v3/singer/info?singerid=歌手ID
+返回 singername 必须与指定歌手完全一致。
+
+3. 歌手目录
+https://gateway.kugou.com/openapi/kmr/v2/audio_group/author
+客户端公开协议签名由 scripts/engine/kugou_client.py 实现。
+按 author_id/page/pagesize 分页，检查 total、重复页和每条作者身份。
+另完整分页搜索，只有明确含目标歌手姓名和 ID 的额外录音才补入目录。
+
+4. 精确录音收藏数
+https://gateway.kugou.com/count/v1/audio/mget_collect
+使用 mixsongid，不同版本分别记录。
+
+5. 歌词候选
+https://krcs.kugou.com/search
+备用候选：https://lyrics.kugou.com/v1/search
+参数包括 hash、keyword、duration、album_audio_id。
+
+6. 公开 LRC
+https://lyrics.kugou.com/download
+候选返回的 id/accesskey 仅用于对应公开歌词请求；LRC 正文由 Base64 解码。
+备用：https://m.kugou.com/app/i/krc.php
+必须校验内嵌歌名、歌手和合理时间轴；不可用时保留缺失。
+
+依赖：Python 3.10+，pypinyin；tzdata 为跨环境时区后备。合并使用 fcntl，当前支持 macOS/Linux。
+段落检测、主题和韵脚是辅助标注，不代替人工理解歌词。
+
+已核验过的歌手 ID（2026-11-23 历史运行；新使用仍核实姓名）：
+王睿卓 90915
+村口吴老二 22821916
+酷酷里 17144200
+海来阿木 548441
+
+既有采集结果举例：王睿卓遍历歌手页87条，搜索补22条，总109条；取得100条可匹配歌词，9条缺失；去重后新增97首版本、3374行。此为历史运行结果，不是本次重新全量联网采集的结果。
+
+接口协议参考：MakcRe/KuGouMusicApi，固定提交 443d4a416dd344ccf7b022b9fb932e324afc77b4（MIT）。原 MIT 文本随包保留为 KuGouMusicApi-LICENSE。本包不宣称持有歌词版权或保证平台永久可用。

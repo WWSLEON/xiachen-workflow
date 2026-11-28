@@ -1,0 +1,8 @@
+version = 1
+id = "xiachen-daily-chart"
+kind = "cron"
+name = "酷狗双榜下沉新歌日报"
+status = "PAUSED"
+rrule = "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0"
+cwds = ["__PROJECT_ROOT__"]
+prompt = """__PROMPT_ESCAPED__"""

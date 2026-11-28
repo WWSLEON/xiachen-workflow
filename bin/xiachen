@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+DEFAULT_PYTHON="$ROOT/.venv/bin/python"
+if [[ ! -x "$DEFAULT_PYTHON" && -x "$ROOT/../.venvs/xiachen/bin/python" ]]; then
+  DEFAULT_PYTHON="$ROOT/../.venvs/xiachen/bin/python"
+fi
+PYTHON="${XIACHEN_PYTHON:-$DEFAULT_PYTHON}"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "Python environment missing. Run: bash $ROOT/deploy/bootstrap.sh" >&2
+  exit 1
+fi
+export PYTHONDONTWRITEBYTECODE=1
+exec "$PYTHON" "$ROOT/deploy/cli.py" "$@"

@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-11-17T00:43:26.057479+08:00",
+  "deployment_target": "current Codex cloud workspace",
+  "root": "/workspace/xiachen",
+  "original_manifest_files_verified": 1001,
+  "original_files_unchanged": true,
+  "python": "Python 3.12.14",
+  "dependencies": {
+    "jieba": "0.42.1",
+    "pypinyin": "0.55.0",
+    "OpenCC": "1.4.2"
+  },
+  "dependency_function_checks": "passed",
+  "cli_checks": [
+    "status",
+    "search limit and matches",
+    "song exact context vs original",
+    "missing song exits 1",
+    "invalid limit exits 2",
+    "arbitrary working directory",
+    "check"
+  ],
+  "smoke_test": "PACK_ROOT /workspace/xiachen\nCOMPILED_PY 51\nLIBRARY_SHA_EXPECTED 4245362fff852ba4785087fb98aba13181a0dbc4d9b6313bb4793ce65db1acc5\nNOTE 临时抽样写在 /tmp/xiachen_smoke__c73zj7h/sample_records.jsonl（不是源库）\nSMOKE_OK 复制件完整性检查通过。这不是业务生产已全验收通过。\n",
+  "public_service": false,
+  "legacy_business_scripts_executed": false
+}

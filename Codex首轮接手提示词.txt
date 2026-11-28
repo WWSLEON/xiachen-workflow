@@ -1,0 +1,10 @@
+你正在本地 Mac 上接手「马健涛（中下沉）华语歌词创作工作流」。
+
+请按以下顺序完成首轮接手自检，确认无误后再开始听我派活：
+1. 通读项目根目录 `AGENTS.md`、`data/library/library_state.json`。
+2. 必读以下两份核心创作规范与历史调教纪要，作为今后写词与改稿的最高执行标准：
+   - `skills/xiachen-local-core/references/金句与词格公式.md`
+   - `context/创作依据与深度调教全纪要_20261127.md`
+   - `skills/xiachen-local-core/references/创作调校与案例.md`
+3. 在项目根目录执行 `.venv/bin/python local.py check` 验证主库与保留原件完整性；如有需要顺带跑一次 `.venv/bin/python local.py rhyme analyze "晚安"` 确认十三辙引擎正常。
+4. 先不要写新歌、不要抓取网络或触发付费生成，向我简短汇报当前主库曲目数、语义/押韵引擎就绪情况，并告诉我你已经掌握了“七大金句公式、黄金字数词格、三条去废话红线、留骨架拆套话”规则，随时可以开始写词或更新曲库。

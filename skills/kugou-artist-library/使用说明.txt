@@ -1,0 +1,35 @@
+酷狗指定歌手建库技能与工具包
+
+一、作为 Codex 技能使用
+把整个 kugou-artist-library 文件夹复制到 ~/.codex/skills/，保留里面的脚本。
+在 Codex 中打开该文件夹，发：
+“使用 kugou-artist-library，在【主库绝对路径】给【歌手姓名】采集酷狗完整可用歌词，核对歌手身份和搜索补漏，备份后增量入库，交付缺失清单。”
+请明确真实主库根目录；当前电脑的项目根目录不是另一台电脑的项目根目录。
+
+二、独立在终端运行
+进入解压后的 kugou-artist-library 目录。
+
+安装依赖（只需首次，优先使用随包的通用 wheel 离线安装，不需要连接 PyPI）：
+python3 scripts/setup.py
+
+查歌手ID：
+.venv/bin/python scripts/kugou.py find 王睿卓
+
+直接从空库建库（把引号内路径换成实际目录）：
+.venv/bin/python scripts/kugou.py --root "/绝对路径/歌词项目" collect 王睿卓 --artist-id 90915 --write
+
+先采集预览、后入库：
+.venv/bin/python scripts/kugou.py --root "/绝对路径/歌词项目" collect 村口吴老二 --artist-id 22821916 --run "/绝对路径/采集批次"
+.venv/bin/python scripts/kugou.py --root "/绝对路径/歌词项目" merge --run "/绝对路径/采集批次" --write
+
+核验：
+.venv/bin/python scripts/kugou.py --root "/绝对路径/歌词项目" check
+
+本包适用于 Mac/Linux，Python 3.10+。不含已采集的整库、音频或私人账号。
+data/library/zhongxiacheng_lyrics_library.jsonl 为逐句主库，Markdown 为展示版，song_grades.jsonl 为收藏分级，library_state.json 为规模与哈希。
+data/kugou_runs/ 下保存原始响应、歌词、missing.json、summary.json、merge_preview.json、merge_mapping.json、merge_result.json。
+backups/ 为每次实际入库前的备份。
+
+默认只预览；明确加 --write 才写入。无可核实歌词的记录保持缺失，不用别人的同名歌词补齐。
+新一轮抓取请换新 --run；相同目录用于断点恢复，--refresh-missing 用于补查未成功的记录。
+数据通过酷狗公开客户端端点读取，不是付费 API 服务，部分旧端点可能返回空值或变化；遇到验证码/安全验证/登录要求会按实际状态停止或保留失败，不绕过。

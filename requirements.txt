@@ -1,0 +1,16 @@
+# 按本包已复制脚本的实际 import 整理。不是一键环境保证。
+# 抓榜 fetch_top500.py：仅标准库（urllib, csv, json）。
+# 扩库/拆解：pypinyin；任夏脚本另需 opencc。
+# 词频/库外词：jieba。
+# 旋律分析（可选、较重，本包未带音频与 venv）：librosa, numpy, scipy；人声分离用 Demucs（原机 /workspace/demucs_venv）。
+# 建议 Python 3.10+（zoneinfo、list[dict]）。
+
+pypinyin>=0.47
+jieba>=0.42.1
+OpenCC>=1.1.0
+
+# 可选旋律分析（不要为只读写词而安装）
+# librosa>=0.11
+# numpy
+# scipy
+# demucs
